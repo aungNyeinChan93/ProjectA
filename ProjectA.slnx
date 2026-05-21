@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="ProjectA.api/ProjectA.api.csproj" />
+  <Project Path="ProjectA.BlazorClient/ProjectA.BlazorClient.csproj" Id="4a1ceb6d-559f-4668-835a-d4520f758af8" />
+  <Project Path="ProjectA.Database/ProjectA.Database.csproj" />
+  <Project Path="ProjectA.Domain/ProjectA.Domain.csproj" />
+  <Project Path="ProjectA.Domain2/ProjectA.Domain2.csproj" Id="2c43c735-5f67-496c-82a3-64d5e11598b1" />
+</Solution>

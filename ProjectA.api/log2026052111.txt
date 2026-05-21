@@ -1,0 +1,60 @@
+2026-05-21 11:46:46.524 +06:30 [INF] Now listening on: https://localhost:7232
+2026-05-21 11:46:46.556 +06:30 [INF] Now listening on: http://localhost:5071
+2026-05-21 11:46:46.593 +06:30 [INF] Application started. Press Ctrl+C to shut down.
+2026-05-21 11:46:46.594 +06:30 [INF] Hosting environment: Development
+2026-05-21 11:46:46.595 +06:30 [INF] Content root path: D:\ACE_Projects\ProjectA\ProjectA\ProjectA.api
+2026-05-21 11:46:56.663 +06:30 [INF] Request starting HTTP/2 GET https://localhost:7232/scalar/ - null null
+2026-05-21 11:46:56.755 +06:30 [INF] Executing endpoint 'HTTP: GET /scalar/{documentName?}'
+2026-05-21 11:46:56.951 +06:30 [INF] Write content with HTTP Response ContentType of text/html
+2026-05-21 11:46:56.964 +06:30 [INF] Executed endpoint 'HTTP: GET /scalar/{documentName?}'
+2026-05-21 11:46:56.971 +06:30 [INF] Request finished HTTP/2 GET https://localhost:7232/scalar/ - 200 null text/html 311.7741ms
+2026-05-21 11:46:56.995 +06:30 [INF] Request starting HTTP/2 GET https://localhost:7232/_framework/aspnetcore-browser-refresh.js - null null
+2026-05-21 11:46:56.995 +06:30 [INF] Request starting HTTP/2 GET https://localhost:7232/scalar/scalar.aspnetcore.js - null null
+2026-05-21 11:46:56.995 +06:30 [INF] Request starting HTTP/2 GET https://localhost:7232/scalar/scalar.js - null null
+2026-05-21 11:46:57.005 +06:30 [INF] Executing endpoint 'HTTP: GET /scalar/scalar.aspnetcore.js'
+2026-05-21 11:46:57.008 +06:30 [INF] Request starting HTTP/2 GET https://localhost:7232/_vs/browserLink - null null
+2026-05-21 11:46:57.011 +06:30 [INF] Request finished HTTP/2 GET https://localhost:7232/_framework/aspnetcore-browser-refresh.js - 200 14929 application/javascript; charset=utf-8 15.6219ms
+2026-05-21 11:46:57.011 +06:30 [INF] Executing endpoint 'HTTP: GET /scalar/scalar.js'
+2026-05-21 11:46:57.016 +06:30 [INF] Sending file with download name ''.
+2026-05-21 11:46:57.022 +06:30 [INF] Sending file with download name ''.
+2026-05-21 11:46:57.027 +06:30 [INF] Executed endpoint 'HTTP: GET /scalar/scalar.aspnetcore.js'
+2026-05-21 11:46:57.034 +06:30 [INF] Request finished HTTP/2 GET https://localhost:7232/scalar/scalar.aspnetcore.js - 200 1111 text/javascript 39.2836ms
+2026-05-21 11:46:57.045 +06:30 [INF] Executed endpoint 'HTTP: GET /scalar/scalar.js'
+2026-05-21 11:46:57.051 +06:30 [INF] Request finished HTTP/2 GET https://localhost:7232/scalar/scalar.js - 200 1012335 text/javascript 56.0964ms
+2026-05-21 11:46:57.052 +06:30 [INF] Request finished HTTP/2 GET https://localhost:7232/_vs/browserLink - 200 null text/javascript; charset=UTF-8 43.1435ms
+2026-05-21 11:46:57.375 +06:30 [INF] Request starting HTTP/2 GET https://localhost:7232/openapi/v1.json - null null
+2026-05-21 11:46:57.380 +06:30 [INF] Executing endpoint 'HTTP: GET /openapi/{documentName}.json'
+2026-05-21 11:46:57.391 +06:30 [INF] Executed endpoint 'HTTP: GET /openapi/{documentName}.json'
+2026-05-21 11:46:57.393 +06:30 [INF] Request finished HTTP/2 GET https://localhost:7232/openapi/v1.json - 200 null application/json;charset=utf-8 17.8471ms
+2026-05-21 11:46:57.866 +06:30 [INF] Request starting HTTP/2 GET https://localhost:7232/scalar/favicon.svg - null null
+2026-05-21 11:46:57.875 +06:30 [INF] Executing endpoint 'HTTP: GET /scalar/favicon.svg'
+2026-05-21 11:46:57.877 +06:30 [INF] Sending file with download name ''.
+2026-05-21 11:46:57.880 +06:30 [INF] Executed endpoint 'HTTP: GET /scalar/favicon.svg'
+2026-05-21 11:46:57.883 +06:30 [INF] Request finished HTTP/2 GET https://localhost:7232/scalar/favicon.svg - 200 533 image/svg+xml 17.2043ms
+2026-05-21 11:47:11.547 +06:30 [INF] Request starting HTTP/2 POST https://localhost:7232/api/Auth/register - application/json 92
+2026-05-21 11:47:11.551 +06:30 [INF] Executing endpoint 'ProjectA.api.Controllers.AuthController.Register (ProjectA.api)'
+2026-05-21 11:47:11.589 +06:30 [INF] Route matched with {action = "Register", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Register(ProjectA.Domain.Models.Auth.RegisterRequestModel) on controller ProjectA.api.Controllers.AuthController (ProjectA.api).
+2026-05-21 11:47:11.732 +06:30 [INF] [AuthController] [register] | Start Task...
+2026-05-21 11:47:13.024 +06:30 [INF] Executed DbCommand (50ms) [Parameters=[@request_Email='?' (Size = 4000)], CommandType='"Text"', CommandTimeout='30']
+SELECT CASE
+    WHEN EXISTS (
+        SELECT 1
+        FROM [AppUsers] AS [a]
+        WHERE [a].[Email] = @request_Email) THEN CAST(1 AS bit)
+    ELSE CAST(0 AS bit)
+END
+2026-05-21 11:47:13.317 +06:30 [INF] Executed DbCommand (6ms) [Parameters=[@p0='?' (DbType = DateTime2), @p1='?' (Size = 4000), @p2='?' (Size = 4000), @p3='?' (Size = 4000), @p4='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+INSERT INTO [AppUsers] ([CreatedAt], [Email], [Name], [Password], [RoleId])
+OUTPUT INSERTED.[AppUserId]
+VALUES (@p0, @p1, @p2, @p3, @p4);
+2026-05-21 11:47:13.369 +06:30 [INF] Executed DbCommand (2ms) [Parameters=[@newUser_RoleId='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [r].[RoleName]
+FROM [Roles] AS [r]
+WHERE [r].[RoleId] = @newUser_RoleId
+2026-05-21 11:47:13.378 +06:30 [INF] [AuthController][register] | Register Completed...
+2026-05-21 11:47:13.386 +06:30 [INF] Executing OkObjectResult, writing value of type 'ProjectA.Domain.Models.HelperModels.ResultModel`1[[ProjectA.Domain.Models.Auth.RegisterResponseModel, ProjectA.Domain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-05-21 11:47:13.409 +06:30 [INF] Executed action ProjectA.api.Controllers.AuthController.Register (ProjectA.api) in 1812.4282ms
+2026-05-21 11:47:13.412 +06:30 [INF] Executed endpoint 'ProjectA.api.Controllers.AuthController.Register (ProjectA.api)'
+2026-05-21 11:47:13.420 +06:30 [INF] Request finished HTTP/2 POST https://localhost:7232/api/Auth/register - 200 null application/json; charset=utf-8 1873.7593ms
