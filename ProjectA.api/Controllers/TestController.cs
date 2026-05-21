@@ -7,9 +7,10 @@ namespace ProjectA.api.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    [Authorize]
+    [ServiceFilter(typeof(ResponseTimeFilter))]
     public class TestController : ControllerBase
     {
+        [Authorize]
         [HttpGet("test-one")]
         public async Task<IActionResult> TestOne()
         {
@@ -37,6 +38,13 @@ namespace ProjectA.api.Controllers
         public async Task<IActionResult> TestFour()
         {
             return Ok("test four");
+        }
+
+        [HttpGet("test-five")]
+        public async Task<IActionResult> TestFive()
+        {
+            throw new Exception("test exception");
+            //return Ok("test five");
         }
     }
 }

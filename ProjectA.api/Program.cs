@@ -1,5 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using ProjectA.api.Extensions;
+using ProjectA.api.Filters;
+using ProjectA.api.Middlewares;
 using ProjectA.Database.Data;
 using ProjectA.Database.Services;
 using ProjectA.Domain.Interfaces;
@@ -26,6 +28,16 @@ Log.Logger = new LoggerConfiguration()
 builder.Host.UseSerilog();
 builder.Services.MapAuth(builder.Configuration);
 
+
+//Middleware Service
+builder.Services.AddTransient<GlobalExceptionMiddleware>();
+
+
+//FilterServices
+builder.Services.AddScoped<ResponseTimeFilter>();
+
+
+//Core Services
 builder.Services.AddScoped<IAuthService,AuthService>();
 
 builder.Services.AddControllers();
@@ -43,9 +55,11 @@ if (app.Environment.IsDevelopment())
 }
 
 
-app.UseHttpsRedirection();
+app.UseMiddleware<GlobalExceptionMiddleware>();
 
+app.UseHttpsRedirection();
 app.UseAuthorization();
+
 
 app.MapControllers();
 
